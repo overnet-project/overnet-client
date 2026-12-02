@@ -7,7 +7,10 @@ button.addEventListener('click', async () => {
   status.textContent = 'Approve sign-in in Overnet.';
   try {
     await client.info();
-    const challenge = await (await fetch('/challenge')).json();
+    const challengeResponse = await fetch('/challenge');
+    if (challengeResponse.status === 429) throw new Error('The sign-in service is busy. Try again in a moment.');
+    if (!challengeResponse.ok) throw new Error(`Could not get a sign-in challenge (HTTP ${challengeResponse.status}).`);
+    const challenge = await challengeResponse.json();
     const result = await client.authenticate(challenge);
     const response = await fetch('/authenticate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(result) });
     if (!response.ok) throw new Error('Service rejected the authentication response.');

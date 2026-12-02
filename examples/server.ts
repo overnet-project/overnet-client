@@ -11,8 +11,19 @@ const server = createServer(async (request, response) => {
       response.end(await readFile(new URL('./sign-in.html', import.meta.url))); return;
     }
     if (request.method === 'GET' && request.url === '/client.js') {
+      let bundle: Buffer;
+      try {
+        bundle = await readFile(new URL('../dist/example.js', import.meta.url));
+      } catch (error) {
+        if (error instanceof Error && 'code' in error && error.code === 'ENOENT') {
+          json(503, { error: 'Demo script is not built. Run npm run build:firefox from the overnet-client checkout.' });
+        } else {
+          json(500, { error: 'Could not read the demo script' });
+        }
+        return;
+      }
       response.writeHead(200, { 'Content-Type': 'text/javascript', 'Cache-Control': 'no-store' });
-      response.end(await readFile(new URL('../dist/example.js', import.meta.url))); return;
+      response.end(bundle); return;
     }
     const scope = `http://${request.headers.host}/example`;
     if (request.method === 'GET' && request.url === '/challenge') {

@@ -128,9 +128,10 @@ is also supported: `provider.info`, `authenticate`, and `cancel`, using the same
 Messages are public to scripts on that page and are not themselves proof of
 identity or extension authenticity.
 
-For a separate application that uses the SDK:
+To run the SDK demo, build the browser bundle first:
 
 ```sh
+npm --prefix repos/overnet-client run build:firefox
 npm --prefix repos/overnet-client run demo
 ```
 

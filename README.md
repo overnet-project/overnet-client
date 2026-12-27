@@ -174,6 +174,10 @@ denial, remembered access, and a restart that required unlocking the identity.
 The test profiles enabled unsigned permanent add-ons for restart testing; no
 signing preference was changed in the user's browser.
 
+## AI Usage
+
+Overnet is a human-led project developed extensively using AI agents.
+
 ## License
 
 GNU General Public License, version 3. See [LICENSE](LICENSE).
